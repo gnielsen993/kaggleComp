@@ -66,6 +66,7 @@ Submit the `.ipynb` as the required report; the ZIP is a companion reproducibili
 
 - [Template notebook](assets/template.ipynb) - optional course project submission template.
 - [Sample final report](assets/sample.html) - example final project notebook exported as HTML.
+- [Guidance Manual](assets/Guidance%20Manual.pdf) - grading rubric for the final project and presentation: core elements (goal, methodology with multiple linear/nonlinear/ensemble models, results with proper metrics), presentation structure, professionalism, and visual aids.
 
 ## Submission format
 
