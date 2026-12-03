@@ -73,7 +73,7 @@ def main():
         rendered = BeautifulSoup(html, "html.parser")
         assert rendered.find("details").find("img") is not None, "Original evidence escaped its collapsed section"
         assert all(image.get("src", "").startswith("data:image/") for image in rendered.find_all("img"))
-        assert "## 12. Consolidated results" in next(c.source for c in executed.cells if c.id == "final-results")
+        assert "## 13. Consolidated results" in next(c.source for c in executed.cells if c.id == "final-results")
 
         output = root / "outputs"
         bundle = output / "final_submission"

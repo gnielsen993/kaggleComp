@@ -57,3 +57,29 @@ def make_submission(passenger_ids, predictions):
     if pd.isna(values).any() or not np.isin(values, [0, 1]).all():
         raise ValueError("Predictions must contain only 0 and 1, with no missing values.")
     return pd.DataFrame({"PassengerId": ids, "Survived": values.astype(int)})
+
+
+def woman_child_group_predict(train_rows, train_labels, query_rows):
+    """Predict by sex, corrected by the known outcomes of each passenger's ticket group.
+
+    Women and boys (title Master) form the woman-child group. A boy is predicted to
+    survive when every labeled woman or boy on his ticket survived; a woman is predicted
+    to die when every labeled woman or boy on her ticket died. Adult men are predicted
+    to die. Only the supplied training labels are used, so query rows must not overlap
+    the training rows (checked by PassengerId).
+    """
+    if set(train_rows["PassengerId"]) & set(query_rows["PassengerId"]):
+        raise ValueError("Query passengers must not overlap the labeled training passengers.")
+    labels = pd.Series(np.asarray(train_labels), index=train_rows.index)
+    known = engineer_features(train_rows)
+    in_group = known["Sex"].eq("female") | known["Title"].eq("Master")
+    ticket_rate = labels[in_group].groupby(known.loc[in_group, "Ticket"]).mean()
+
+    query = engineer_features(query_rows)
+    rate = query["Ticket"].map(ticket_rate)
+    woman = query["Sex"].eq("female")
+    boy = query["Title"].eq("Master")
+    prediction = woman.astype(int)
+    prediction[boy & rate.eq(1.0)] = 1
+    prediction[woman & rate.eq(0.0)] = 0
+    return prediction.to_numpy()
