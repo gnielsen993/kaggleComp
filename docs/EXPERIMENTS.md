@@ -1,6 +1,6 @@
 # Titanic experiments and submission record
 
-Updated November 14, 2026. Only successful Kaggle uploads count toward the six required non-dummy submissions. Preparing or rerunning a CSV does not add to that count.
+Updated December 3, 2026. Only successful Kaggle uploads count toward the six required non-dummy submissions. Preparing or rerunning a CSV does not add to that count.
 
 ## Historical uploads
 
@@ -13,6 +13,7 @@ Updated November 14, 2026. Only successful Kaggle uploads count toward the six r
 | Non-dummy 4 | Cleaned random forest; search retained depth 5, leaf size 1 | 0.77511 | [Submission 4 screenshot](../assets/submission_04_score.png) |
 | Non-dummy 5 | Logistic regression, C=10, no class weighting | 0.77033 | [Submission 5 screenshot](../assets/submission_05_score.png) |
 | Non-dummy 6 | Compact-feature random forest ablation | 0.77990 | [Submission 6 screenshot](../assets/submission_06_score.png) |
+| Non-dummy 7 | Woman-child ticket-group rule | 0.79665 | [Submission 7 screenshot](../assets/submission_07_score.png) |
 
 The notebook originally reported holdout accuracies of 0.8547 and 0.8324 for logistic regression and random forest. Those runs imputed before splitting; the historical validation numbers have that limitation. Newly generated `_clean` CSVs use corrected preprocessing and are not the original uploaded files.
 
@@ -212,6 +213,32 @@ Grouped permutation accuracy drops were measured on each validation fold using t
 
 Submission 6 is the highest recorded Kaggle result: 0.479 percentage points above submission 4 (0.77511) and 0.239 points above the historical forest (0.77751). Compact still scored lower in development CV, so the observed leaderboard gain does not establish general superiority or change the original validation result. Only two predictions differ from submission 4.
 
+## Submission 7: woman-child ticket groups
+
+**Question:** our six model-based submissions spanned only 7 test passengers (0.76315 to 0.77990), and a sex-only rule already scores 0.76555. Is the missing signal which group a passenger traveled with?
+
+**Rule** (`woman_child_group_predict`, tested in `tests/test_woman_child_group.py`): start from the sex rule; group by ticket; among labeled women and boys (title Master) on the ticket, a boy is predicted to survive if all survived, and a woman is predicted to die if all died. Adult men always die. Group outcomes come only from the training rows supplied, so validation uses each fold's training labels only.
+
+| Method | Mean CV accuracy | Fold SD |
+| --- | --- | --- |
+| Sex rule | 0.7894 | 0.0221 |
+| Woman-child groups | 0.8301 | 0.0188 |
+| Baseline random forest | 0.8329 | 0.0231 |
+
+Overrides of the sex rule were correct for 30 of 31 validation passengers and 11 of 11 on the reused holdout. On Kaggle's test set, 71 of 173 women and boys share a ticket with labeled women or boys; 15 predictions change (8 boys to survived, 7 women to died), 13 labels differ from submission 6, and 153 survivors are predicted.
+
+### Completed submission 7
+
+- File: `submission_07_woman_child_groups.csv` (generated, gitignored).
+- Status: **successfully uploaded and scored**. Confirmed count is **7**.
+- Upload date: December 3, 2026 (screenshot supplied by Gabe; crop in `assets/originals/README.md`).
+- Kaggle score: **0.79665** (333 of 418), the highest recorded result.
+- Evidence: [Submission 7 screenshot](../assets/submission_07_score.png).
+- CSV SHA-256: `e469c13a1b80bf8be94f984e24198e5fe0cb6f6972fe99fa589f07f0697e73bd`.
+- Settings, fold results, coverage, and hashes: `outputs/experiment_07.json`.
+
+Against the sex rule's 0.76555 (320 passengers), the rule gains 13 net passengers from 15 changes, so 14 of the 15 changes were correct. It relies on families spanning Kaggle's random train/test split and would not help for passengers from unseen groups.
+
 ### Final report status
 
-The six successful non-dummy uploads are documented. The report now covers multiple model families, regularization, forest tuning, feature engineering/subset comparisons, classification metrics, error counts, and grouped model interpretation. The final notebook now includes a consolidated results table, overall conclusions, limitations, proposed future experiments, inline helper definitions, and embedded score evidence. The final build runs it in isolation using only the input CSVs and installed packages, then packages the reproducible report. The project-wide AI usage document, presentation, and separate AI vibe coding project remain separate deliverables.
+The seven successful non-dummy uploads are documented. The report now covers multiple model families, regularization, forest tuning, feature engineering/subset comparisons, classification metrics, error counts, and grouped model interpretation. The final notebook now includes a consolidated results table, overall conclusions, limitations, proposed future experiments, inline helper definitions, and embedded score evidence. The final build runs it in isolation using only the input CSVs and installed packages, then packages the reproducible report. The project-wide AI usage document, presentation, and separate AI vibe coding project remain separate deliverables.

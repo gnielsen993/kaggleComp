@@ -8,3 +8,4 @@ Crop bounds (left, top, right, bottom; right/bottom excluded):
 - submission_03_score.png, submission_04_score.png, submission_05_score.png: (0, 292, 3024, 1627)
 
 Submission 6 was supplied already cropped and is copied unchanged into assets/submission_06_score.png.
+- submission_07_score.png: (515, 800, 2974, 1328) from the original of the same name in this folder.

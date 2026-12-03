@@ -63,7 +63,7 @@ def main():
         code = [cell for cell in executed.cells if cell.cell_type == "code"]
         assert [cell.execution_count for cell in code] == list(range(1, len(code) + 1))
         assert not any(output.output_type == "error" for cell in code for output in cell.outputs)
-        for number, score in [("03", 0.76315), ("04", 0.77511), ("05", 0.77033), ("06", 0.77990)]:
+        for number, score in [("03", 0.76315), ("04", 0.77511), ("05", 0.77033), ("06", 0.77990), ("07", 0.79665)]:
             record = json.loads((stage / f"outputs/experiment_{number}.json").read_text())
             actual = hashlib.sha256((stage / record["submission_file"]).read_bytes()).hexdigest()
             assert record["kaggle_score"] == score
@@ -108,7 +108,7 @@ def main():
             assert archive.testzip() is None
             assert set(archive.namelist()) == set(members)
         print(f"Verified {len(code)} cells in isolation without repo helpers or images.")
-        print("All four reproducible scored CSV hashes match their recorded uploads.")
+        print("All five reproducible scored CSV hashes match their recorded uploads.")
         print(f"Final notebook: {bundle / 'titanic.ipynb'}")
         print(f"Companion bundle: {package}")
 
