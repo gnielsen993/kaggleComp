@@ -234,6 +234,7 @@ Overrides of the sex rule were correct for 30 of 31 validation passengers and 11
 - Upload date: December 3, 2026 (screenshot supplied by Gabe; crop in `assets/originals/README.md`).
 - Kaggle score: **0.79665** (333 of 418), the highest recorded result.
 - Evidence: [Submission 7 screenshot](../assets/submission_07_score.png).
+- Leaderboard: rank 1408 with 0.79665 on December 8, 2026 ([leaderboard screenshot](../assets/leaderboard_rank.png)), embedded in the notebook's submission 7 section.
 - CSV SHA-256: `e469c13a1b80bf8be94f984e24198e5fe0cb6f6972fe99fa589f07f0697e73bd`.
 - Settings, fold results, coverage, and hashes: `outputs/experiment_07.json`.
 
