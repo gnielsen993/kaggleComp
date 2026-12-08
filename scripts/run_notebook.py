@@ -2,6 +2,7 @@
 
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 
@@ -17,6 +18,8 @@ def main():
     with tempfile.TemporaryDirectory(prefix="titanic-jupyter-") as temporary:
         for key in ["JUPYTER_CONFIG_DIR", "JUPYTER_RUNTIME_DIR", "IPYTHONDIR", "MPLCONFIGDIR"]:
             os.environ[key] = str(Path(temporary) / key.lower())
+        # Build the fresh font cache now so its notice does not land in cell output.
+        subprocess.run([sys.executable, "-c", "import matplotlib.font_manager"], check=True)
         path = root / "titanic.ipynb"
         notebook = nbformat.read(path, as_version=4)
         nbformat.validate(notebook)
